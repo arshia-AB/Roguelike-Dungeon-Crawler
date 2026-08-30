@@ -1,0 +1,4 @@
+Gold: 220
+Score: 5020
+timeplayed: 1239
+gameplayed: 19
