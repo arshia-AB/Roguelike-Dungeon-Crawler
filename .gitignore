@@ -1,0 +1,14 @@
+# Compiled executables
+a.out
+game
+menu
+music
+setting
+
+# Object files
+*.o
+
+# User/local data
+user_data.txt
+players.txt
+p.txt
