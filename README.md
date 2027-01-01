@@ -247,9 +247,23 @@ The game can be paused and saved under a player-chosen name, and resumed later �
 
 ## 🚀 Build & Run
 
+> **Build status** — GCC 14 reported four incompatible-pointer errors on this revision. The command below shows the intended build, but it currently stops before producing an executable on that compiler.
+>
+> - [scoreboard.h](scoreboard.h#L99) passes a file stream to ncurses window functions at lines 99, 192 and 197.
+> - [signup2.h](signup2.h#L232) passes a 100-column array to a function expecting 50 columns.
+>
+> These source issues are still open.
+
+The entry point is [menu.c](menu.c). It includes the menus and game code through local headers. Use a UTF-8 terminal with sound support. On Debian or Ubuntu, install the development packages first.
+
 ```bash
-make
-./game
+sudo apt install build-essential pkg-config libncurses-dev libsdl2-dev libsdl2-mixer-dev
 ```
 
-*(Adjust the build commands above to match your actual Makefile / executable name.)*
+Build from the repository root so the program can resolve its relative asset paths at runtime.
+
+```bash
+cc -std=gnu11 menu.c -o game $(pkg-config --cflags --libs ncursesw sdl2 SDL2_mixer) -lm && ./game
+```
+
+If a header is missing, run `pkg-config --modversion ncursesw sdl2 SDL2_mixer` to check all three dependencies. Use guest mode for a quick local trial. Avoid entering real credentials or committing local save data.
