@@ -247,9 +247,17 @@ The game can be paused and saved under a player-chosen name, and resumed later â
 
 ## ðŸš€ Build & Run
 
+The entry point is [menu.c](menu.c). It includes the menus and game code through local headers. Use a UTF-8 terminal with sound support. On Debian or Ubuntu, install the development packages first.
+
 ```bash
-make
+sudo apt install build-essential pkg-config libncurses-dev libsdl2-dev libsdl2-mixer-dev
+```
+
+Build from the repository root so the program can resolve its relative asset paths at runtime.
+
+```bash
+cc -std=gnu11 menu.c -o game $(pkg-config --cflags --libs ncursesw sdl2 SDL2_mixer) -lm
 ./game
 ```
 
-*(Adjust the build commands above to match your actual Makefile / executable name.)*
+If a header is missing, run `pkg-config --modversion ncursesw sdl2 SDL2_mixer` to check all three dependencies. Use guest mode for a quick local trial. Avoid entering real credentials or committing local save data.
